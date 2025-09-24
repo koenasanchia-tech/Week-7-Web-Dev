@@ -1,0 +1,81 @@
+Part 1: CSS3 Transitions & Animations
+index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS & JS Assignment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <button id="myButton">Hover Me!</button>
+</body>
+</html>
+
+styles.css
+
+#myButton {
+  padding: 12px 24px;
+  font-size: 16px;
+  background: blue;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  transition: background 0.5s ease, transform 0.3s ease;
+}
+
+#myButton:hover {
+  background: darkblue;
+  transform: scale(1.1);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+#myButton.animate {
+  animation: pulse 1s infinite;
+}
+
+Part 2: JavaScript Functions
+
+function multiplyNumbers(a, b) {
+  return a * b;
+}
+
+console.log(multiplyNumbers(5, 3)); 
+
+let globalVar = "I am global";
+
+function showScope() {
+  let localVar = "I am local";
+  console.log(globalVar); 
+  console.log(localVar); 
+}
+
+showScope();
+
+Part 3: Combining CSS & JavaScript
+HTML
+
+<body>
+  <button id="myButton">Hover Me!</button>
+  <button id="toggleBtn">Toggle Animation</button>
+  <script src="script.js"></script>
+</body>
+
+JAVASCRIP
+
+const btn = document.getElementById("myButton");
+const toggleBtn = document.getElementById("toggleBtn");
+
+toggleBtn.addEventListener("click", () => {
+  btn.classList.toggle("animate");
+});
+
+
+
+
